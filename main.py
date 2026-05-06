@@ -12,46 +12,25 @@ class API:
                 check=True
             )
 
-            return {
+            output = {
                     "success": True,
                     "stdout": result.stdout,
                     "stderr": result.stderr
-                }
-            
+            }
+            return output
         except subprocess.CalledProcessError as e:
-            return {
+            output = {
                 "success": False,
                 "stdout": e.stdout,
                 "stderr": e.stderr
-            }
+            } 
+            return output
+
 api = API()
 
-
-html = """
-<!DOCTYPE html>
-<html>
-<body>
-    <button onclick="runScript()">Run Script</button>
-
-    <pre id="output"></pre>
-
-    <script>
-        async function runScript() {
-            const result = await pywebview.api.run_script();
-
-            document.getElementById("output").textContent =
-                "Success: " + result.success + "\\n\\n" +
-                "STDOUT:\\n" + result.stdout + "\\n\\n" +
-                "STDERR:\\n" + result.stderr;
-        }
-    </script>
-</body>
-</html>
-"""
-
 webview.create_window(
-    "ROS2 UI",
-    html=html,
+    title="ROS2 UI",
+    url="web/index.html",
     js_api=api
 )
 

@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html>
+<body>
+    <button onclick="runScript()">Run Script</button>
+
+    <pre id="output"></pre>
+
+    <script>
+        async function runScript() {
+            const result = await pywebview.api.run_script();
+
+            document.getElementById("output").textContent =
+                "Success: " + result.success + "\\n\\n" +
+                "STDOUT:\\n" + result.stdout + "\\n\\n" +
+                "STDERR:\\n" + result.stderr;
+        }
+    </script>
+</body>
+</html>
