@@ -30,8 +30,7 @@ api = API()
 
 webview.create_window(
     title="ROS2 UI",
-    url="web/index.html",
-    js_api=api
+    url="web/index.html", js_api=api
 )
 
 webview.start()
