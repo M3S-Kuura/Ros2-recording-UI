@@ -1,28 +1,16 @@
 <!DOCTYPE html>
 <html>
 <body>
-    <button onclick="runScript()">Run Script</button>
+    <dl>
+        <dt>Status</dt>
+        <dd>
+            <button id="sfp-temp">SFP temperature</button>
+            <button id="topic-disc">Topic discovery</button>
+        </dd>
+    </dl>
 
     <div id="output"></div>
 
-    <script>
-        async function runScript() {
-            const result = await pywebview.api.run_script();
-
-            var div = document.getElementById('output');
-
-            const p1 = document.createElement("p");
-            const p2 = document.createElement("p");
-            const p3 = document.createElement("p");
-
-            p1.textContent =  "Success: " + result.success;
-            p2.textContent =  "STDOUT: " + result.stdout;
-            p3.textContent =  "STDERR: " + result.stderr;
-
-            div.appendChild(p1)
-            div.appendChild(p2)
-            div.appendChild(p3)
-        }
-    </script>
+    <script src="main.js"></script>
 </body>
 </html>

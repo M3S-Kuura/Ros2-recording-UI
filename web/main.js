@@ -1,0 +1,25 @@
+async function runScript(script) {
+  const result = await pywebview.api.run_script(script);
+
+  var output = document.getElementById("output");
+
+  const success_state = document.createElement("p");
+  const stdout = document.createElement("p");
+  const stderr = document.createElement("p");
+
+  success_state.textContent = "Success: " + result.success;
+  stdout.textContent = "STDOUT: " + result.stdout;
+  stderr.textContent = "STDERR: " + result.stderr;
+
+  output.appendChild(success_state);
+  output.appendChild(stdout);
+  output.appendChild(stderr);
+}
+
+document
+  .getElementById("sfp-temp")
+  .addEventListener("click", () => runScript("sfp-temperature.sh"));
+
+document
+  .getElementById("topic-disc")
+  .addEventListener("click", () => runScript("ros2-topics.sh"));
