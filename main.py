@@ -9,28 +9,17 @@ class API:
                 ["./scripts/sfp-temperature.sh"],
                 capture_output=True,
                 text=True,
-                check=True
+                check=True,
             )
 
-            output = {
-                    "success": True,
-                    "stdout": result.stdout,
-                    "stderr": result.stderr
-            }
-            return output
+            return {"success": True, "stdout": result.stdout, "stderr": result.stderr}
+
         except subprocess.CalledProcessError as e:
-            output = {
-                "success": False,
-                "stdout": e.stdout,
-                "stderr": e.stderr
-            } 
-            return output
+            return {"success": False, "stdout": e.stdout, "stderr": e.stderr}
+
 
 api = API()
 
-webview.create_window(
-    title="ROS2 UI",
-    url="web/index.html", js_api=api
-)
+webview.create_window(title="ROS2 UI", url="web/index.html", js_api=api)
 
 webview.start()
