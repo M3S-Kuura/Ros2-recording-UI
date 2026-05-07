@@ -10,4 +10,4 @@ fi
 
 source config.env
 
-sshpass -p "$ROUTER_PASSWORD" ssh admin@"$ROUTER_IP" interface ethernet monitor sfp-sfpplus1 once | grep sfp-temperature
+sshpass -p "$ROUTER_PASSWORD" ssh -o ConnectTimeout=10 admin@"$ROUTER_IP" interface ethernet monitor sfp-sfpplus1 once | grep sfp-temperature

@@ -12,4 +12,4 @@ fi
 
 docker run -e ROS_DOMAIN_ID=69 --network host ros:jazzy-ros-core bash -c "sleep 5 && ros2 topic list"
 
-docker container prune -f
+docker container prune -f > /dev/null 2>&1
