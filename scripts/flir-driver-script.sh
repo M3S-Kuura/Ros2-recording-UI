@@ -14,5 +14,5 @@ cleanup() {
 
 trap cleanup INT
 
-sshpass -p "$SSH_PASSWORD" ssh m3s@192.168.88.248 bash -c "docker compose -f ~/ros-device-control/docker/nano/docker-compose.yml up"
+sshpass -p "$SSH_PASSWORD" ssh m3s@192.168.88.248 "docker compose -f ~/ros-device-control/docker/nano/docker-compose.yml up"
 
