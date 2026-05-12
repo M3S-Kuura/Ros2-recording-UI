@@ -1,58 +1,41 @@
 import webview
 import subprocess
+import logging
+
+logging.basicConfig(
+    level=logging.INFO, format="%(asctime)s [%(levelname)s] %(name)s: %(message)s"
+)
+
+logger = logging.getLogger(__name__)
 
 
 class API:
-    def run_script(self):
+    # Can be used to log messages to python console from javascript
+    def log_info(self, msg):
+        logger.info(msg)
+
+    # Unified logic for running all the different scripts. You need to
+    # create EventListener in javascript to pass the parameters (there are examples in main.js).
+    def run_script(self, script):
+        logger.info(f"Trying to run script: {script}")
         try:
             result = subprocess.run(
-                ["./scripts/sfp-temperature.sh"],
+                [f"./scripts/{script}"],
                 capture_output=True,
                 text=True,
-                check=True
+                check=True,
             )
 
-            return {
-                    "success": True,
-                    "stdout": result.stdout,
-                    "stderr": result.stderr
-                }
-            
+            logger.info("Success")
+            return {"success": True, "stdout": result.stdout, "stderr": result.stderr}
+
         except subprocess.CalledProcessError as e:
-            return {
-                "success": False,
-                "stdout": e.stdout,
-                "stderr": e.stderr
-            }
+            logger.info("Error")
+            return {"success": False, "stdout": e.stdout, "stderr": e.stderr}
+
+
 api = API()
 
-
-html = """
-<!DOCTYPE html>
-<html>
-<body>
-    <button onclick="runScript()">Run Script</button>
-
-    <pre id="output"></pre>
-
-    <script>
-        async function runScript() {
-            const result = await pywebview.api.run_script();
-
-            document.getElementById("output").textContent =
-                "Success: " + result.success + "\\n\\n" +
-                "STDOUT:\\n" + result.stdout + "\\n\\n" +
-                "STDERR:\\n" + result.stderr;
-        }
-    </script>
-</body>
-</html>
-"""
-
-webview.create_window(
-    "ROS2 UI",
-    html=html,
-    js_api=api
-)
+webview.create_window(title="ROS2 UI", url="web/index.html", js_api=api)
 
 webview.start()

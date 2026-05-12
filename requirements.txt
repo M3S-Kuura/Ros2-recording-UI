@@ -1,1 +1,1 @@
-pywebview[gtk]
+pywebview[gtk]==6.2.1
