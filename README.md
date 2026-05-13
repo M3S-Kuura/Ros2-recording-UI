@@ -10,6 +10,8 @@ ROUTER_IP=
 FLIR_COMPUTER_IP=
 MULTISENSE_COMPUTER_IP=
 LIDAR_COMPUTER_IP=
+GPS_INTERFACE=
+CAN_INTERFACE=
 ```
 
 Add variables to list when needed for new scripts. If the value contains strings, quotation marks are needed.
