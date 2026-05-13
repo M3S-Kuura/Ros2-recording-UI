@@ -24,7 +24,7 @@ if [[ ! -z CONTAINER_UP ]]; then
 	docker compose -f ~/ros-device-control/docker/nano/docker-compose.yml down
 fi
 	
-docker compose -f ~/ros-device-control/docker/nano/docker-compose.yml up
+docker compose -f ~/ros-device-control/docker/nano/docker-compose.yml up -d
 
 EOF
 

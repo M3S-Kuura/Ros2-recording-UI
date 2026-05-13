@@ -29,6 +29,14 @@ document
   .getElementById("webcam-record")
   .addEventListener("click", () => runScript("webcam-record-start.sh"));
 
-  document
+document
   .getElementById("webcam-record-stop")
   .addEventListener("click", () => runScript("webcam-record-stop.sh"));
+
+document
+  .getElementById("flir-up")
+  .addEventListener("click", () => runScript("flir-driver-script.sh"));
+
+document
+  .getElementById("nuke")
+  .addEventListener("click", () => runScript("nuke.sh"));
