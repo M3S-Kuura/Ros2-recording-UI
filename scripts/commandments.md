@@ -1,0 +1,3 @@
+1. No script shall hang!
+2. No way is better than the russian way!
+3. TODO: implement more...
