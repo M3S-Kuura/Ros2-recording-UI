@@ -23,3 +23,11 @@ document
 document
   .getElementById("topic-disc")
   .addEventListener("click", () => runScript("ros2-topics.sh"));
+
+document
+  .getElementById("webcam-record")
+  .addEventListener("click", () => runScript("webcam-record-start.sh"));
+
+  document
+  .getElementById("webcam-record-stop")
+  .addEventListener("click", () => runScript("webcam-record-stop.sh"));
