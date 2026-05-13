@@ -11,6 +11,7 @@ async function runScript(script) {
   stdout.textContent = "STDOUT: " + result.stdout;
   stderr.textContent = "STDERR: " + result.stderr;
 
+  output.innerHTML = "";
   output.appendChild(success_state);
   output.appendChild(stdout);
   output.appendChild(stderr);
