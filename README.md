@@ -7,6 +7,7 @@ In the root folder of this repository `touch config.env`. Populate it with the f
 ```
 ROUTER_PASSWORD=
 SSH_PASSWORD=
+SSH_ROOT_PASSWORD=
 ROUTER_IP=
 FLIR_COMPUTER_IP=
 MULTISENSE_COMPUTER_IP=
