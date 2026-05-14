@@ -3,9 +3,9 @@ async function runScript(script) {
 
   var output = document.getElementById("output");
 
-  const success_state = document.createElement("p");
-  const stdout = document.createElement("p");
-  const stderr = document.createElement("p");
+  const success_state = document.createElement("pre");
+  const stdout = document.createElement("pre");
+  const stderr = document.createElement("pre");
 
   success_state.textContent = "Success: " + result.success;
   stdout.textContent = "STDOUT: " + result.stdout;
