@@ -38,5 +38,15 @@ document
   .addEventListener("click", () => runScript("flir-driver-script.sh"));
 
 document
+  .getElementById("multisense-up")
+  .addEventListener("click", () => runScript("multisense-driver-script.sh"));
+
+document
+  .getElementById("lidar-up")
+  .addEventListener("click", () => runScript("lidar-driver-script.sh"));
+
+document
   .getElementById("nuke")
   .addEventListener("click", () => runScript("nuke.sh"));
+
+
