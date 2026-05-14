@@ -49,4 +49,12 @@ document
   .getElementById("nuke")
   .addEventListener("click", () => runScript("nuke.sh"));
 
+document
+  .getElementById("ros2-record-start")
+  .addEventListener("click", () => runScript("ros2-record-start.sh"));
+
+document
+  .getElementById("ros2-record-stop")
+  .addEventListener("click", () => runScript("ros2-record-stop.sh"));
+
 
