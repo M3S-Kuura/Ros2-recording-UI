@@ -3,9 +3,9 @@ async function runScript(script) {
 
   var output = document.getElementById("output");
 
-  const success_state = document.createElement("p");
-  const stdout = document.createElement("p");
-  const stderr = document.createElement("p");
+  const success_state = document.createElement("pre");
+  const stdout = document.createElement("pre");
+  const stderr = document.createElement("pre");
 
   success_state.textContent = "Success: " + result.success;
   stdout.textContent = "STDOUT: " + result.stdout;
@@ -48,5 +48,13 @@ document
 document
   .getElementById("nuke")
   .addEventListener("click", () => runScript("nuke.sh"));
+
+document
+  .getElementById("ros2-record-start")
+  .addEventListener("click", () => runScript("ros2-record-start.sh"));
+
+document
+  .getElementById("ros2-record-stop")
+  .addEventListener("click", () => runScript("ros2-record-stop.sh"));
 
 
