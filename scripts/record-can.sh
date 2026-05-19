@@ -2,22 +2,19 @@
 
 set -euo pipefail
 
-source ./config.env
+source config.env
 
-echo "Setting up interface for CAN Bus"
-sudo ip link set "$CAN_INTERFACE" down || true
-sudo ip link set "$CAN_INTERFACE" type can bitrate 500000
-sudo ip link set up "$CAN_INTERFACE"
+sshpass -p "$SSH_ROOT_PASSWORD" ssh root@192.168.88.250 << 'EOF'
 
-echo "Setting up interface for GPS"
-sudo ip link set "$GPS_INTERFACE" down || true
-sudo ip link set "$GPS_INTERFACE" type can bitrate 500000
-sudo ip link set up "$GPS_INTERFACE"
+ip link set can6 down || true
+ip link set can6 type can bitrate 500000
+ip link set can6 up
 
-echo "Starting CAN Bus recording"
-candump -ta "$CAN_INTERFACE" >> "toyota_CAN_$(date +%Y%m%d_%H%M%S).log" &
+ip link set can4 down || true
+ip link set can4 type can bitrate 500000
+ip link set can4 up
 
-echo "Starting GPS recording"
-candump -ta "$GPS_INTERFACE" >> "toyota_GPS_$(date +%Y%m%d_%H%M%S).log" &
+nohup candump -ta can6 >> /home/m3s/toyota_CAN_$(date +%Y%m%d_%H%M%S).log 2>&1 </dev/null &
+nohup candump -ta can4 >> /home/m3s/toyota_GPS_$(date +%Y%m%d_%H%M%S).log 2>&1 </dev/null &
 
-wait
+EOF
