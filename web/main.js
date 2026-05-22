@@ -57,4 +57,10 @@ document
   .getElementById("ros2-record-stop")
   .addEventListener("click", () => runScript("ros2-record-stop.sh"));
 
+document
+  .getElementById("can-record-start")
+  .addEventListener("click", () => runScript("can-record-start"));
 
+document
+  .getElementById("can-record-stop")
+  .addEventListener("click", () => runScript("can-record-stop"));
