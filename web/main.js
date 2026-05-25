@@ -64,3 +64,8 @@ document
 document
   .getElementById("can-record-stop")
   .addEventListener("click", () => runScript("can-record-stop.sh"));
+
+document
+  .getElementById("all-drivers-up")
+  .addEventListener("click", () => runScript("all-drivers-up.sh"));
+

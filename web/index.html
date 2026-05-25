@@ -1,48 +1,51 @@
 <!DOCTYPE html>
 <html>
-	<head>
-		<link rel="stylesheet" href="style.css">
-	</head>
 
-	<body>
+<head>
+	<link rel="stylesheet" href="style.css">
+</head>
 
-		<div class="container">
+<body>
 
-			<div class="controls">
-				<dl>
-					<dt>State</dt>
-					<dd>
-						<button id="nuke">Reset computers</button>
-						<button id="flir-up">Flir up</button>
-						<button id="lidar-up">Lidar up</button>
-						<button id="multisense-up">Multisense up</button>
-					</dd>
+	<div class="container">
 
-					<dt>Status</dt>
-					<dd>
-						<button id="sfp-temp">SFP temperature</button>
-						<button id="topic-disc">Topic discovery</button>
-					</dd>
+		<div class="controls">
+			<dl>
+				<dt>State</dt>
+				<dd>
+					<button id="nuke">Reset computers</button>
+					<button id="flir-up">Flir up</button>
+					<button id="lidar-up">Lidar up</button>
+					<button id="multisense-up">Multisense up</button>
+					<button id="all-drivers-up">All drivers up</button>
+				</dd>
 
-					<dt>Record</dt>
-					<dd>
-						<button id="webcam-record">Webcam Record</button>
-						<button id="webcam-record-stop">Webcam Stop Recording</button>
-						<button id="ros2-record-start">Start bag record</button>
-						<button id="ros2-record-stop">Stop bag record</button>
-						<button id="can-record-start">Start CAN record</button>
-						<button id="can-record-stop">Stop CAN record</button>
-					</dd>
-				</dl>
-			</div>
+				<dt>Status</dt>
+				<dd>
+					<button id="sfp-temp">SFP temperature</button>
+					<button id="topic-disc">Topic discovery</button>
+				</dd>
 
-			<div id="output">
-				Output appears here...
-			</div>
-
+				<dt>Record</dt>
+				<dd>
+					<button id="webcam-record">Webcam Record</button>
+					<button id="webcam-record-stop">Webcam Stop Recording</button>
+					<button id="ros2-record-start">Start bag record</button>
+					<button id="ros2-record-stop">Stop bag record</button>
+					<button id="can-record-start">Start CAN record</button>
+					<button id="can-record-stop">Stop CAN record</button>
+				</dd>
+			</dl>
 		</div>
 
-		<script src="main.js"></script>
+		<div id="output">
+			Output appears here...
+		</div>
 
-	</body>
+	</div>
+
+	<script src="main.js"></script>
+
+</body>
+
 </html>
