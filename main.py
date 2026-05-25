@@ -36,6 +36,6 @@ class API:
 
 api = API()
 
-webview.create_window(title="ROS2 UI", url="web/index.html", js_api=api)
+webview.create_window(title="ROS2 UI", url="web/index.html", js_api=api, height=800)
 
 webview.start()
