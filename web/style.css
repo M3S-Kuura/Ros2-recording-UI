@@ -1,0 +1,53 @@
+body {
+	font-family: Arial, sans-serif;
+	margin: 20px;
+}
+
+/* Layout */
+.container {
+	display: flex;
+	gap: 30px;
+	align-items: flex-start;
+}
+
+/* Left side */
+.controls {
+	min-width: 250px;
+}
+
+dt {
+	font-weight: bold;
+	margin-top: 20px;
+	margin-bottom: 10px;
+}
+
+dd {
+	margin-left: 0;
+}
+
+/* Buttons below each other */
+button {
+	display: block;
+	width: 100%;
+	margin-bottom: 10px;
+	padding: 10px;
+	font-size: 14px;
+	cursor: pointer;
+}
+
+/* Output box */
+#output {
+	min-width: 400px;
+	min-height: 300px;
+	padding: 15px;
+
+	background: #f0f0f0;
+	border: 1px solid #ccc;
+	border-radius: 8px;
+
+	box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+
+	font-family: monospace;
+	white-space: pre-wrap;
+}
+

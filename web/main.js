@@ -59,8 +59,8 @@ document
 
 document
   .getElementById("can-record-start")
-  .addEventListener("click", () => runScript("can-record-start"));
+  .addEventListener("click", () => runScript("can-record-start.sh"));
 
 document
   .getElementById("can-record-stop")
-  .addEventListener("click", () => runScript("can-record-stop"));
+  .addEventListener("click", () => runScript("can-record-stop.sh"));
