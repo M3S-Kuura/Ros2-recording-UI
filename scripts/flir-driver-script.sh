@@ -14,7 +14,7 @@ cleanup() {
 
 trap cleanup INT
 
-sshpass -p "$SSH_PASSWORD" ssh m3s@192.168.88.248 << 'EOF'
+sshpass -p "$SSH_PASSWORD" ssh -o ConnectTimeout=10 m3s@192.168.88.248 << 'EOF'
 
 CONTAINER_UP=$(docker ps -a --filter "name=ros-flir" | grep ros-flir)
 #
