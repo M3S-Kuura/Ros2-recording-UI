@@ -33,6 +33,36 @@ class API:
             logger.info("Error")
             return {"success": False, "stdout": e.stdout, "stderr": e.stderr}
 
+    def run_topic_list(self):
+        topics = {
+            "/flir_left/image_raw": False,
+            "/flir_right/image_raw": False,
+            "/lidar_points": False,
+            "/aux/image_color": False,
+            "/left/cost": False,
+            "/left/depth": False,
+            "/left/image_rect": False,
+            "/right/image_rect": False,
+            "/imu/imu_data": False,
+    }
+        logger.info(f"Trying to run ros2-topics.sh")
+        try:
+            result = subprocess.run(
+                [f"./scripts/ros2-topics.sh"],
+                capture_output=True,
+                text=True,
+                check=True,
+            )
+            topic_list = result.stdout.splitlines()
+            for key in topics:
+                topics[key] = key in topic_list
+
+            logger.info("Success")
+            return {"success": True, "stdout": topics, "stderr": result.stderr}
+
+        except subprocess.CalledProcessError as e:
+            logger.info("Error")
+            return {"success": False, "stdout": e.stdout, "stderr": e.stderr}
 
 api = API()
 
