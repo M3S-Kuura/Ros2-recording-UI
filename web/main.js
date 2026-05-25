@@ -6,15 +6,21 @@ async function runScript(script) {
   const success_state = document.createElement("pre");
   const stdout = document.createElement("pre");
   const stderr = document.createElement("pre");
-
   success_state.textContent = "Success: " + result.success;
   stdout.textContent = "STDOUT: " + result.stdout;
-  stderr.textContent = "STDERR: " + result.stderr;
+  if (result.stderr && result.stderr.length > 0) {
+    stderr.textContent = "STDERR: " + result.stderr;
+    // error style
+    stderr.style.color = "#ff4444";
+    stderr.style.fontWeight = "bold";
+}
+
 
   output.innerHTML = "";
   output.appendChild(success_state);
   output.appendChild(stdout);
   output.appendChild(stderr);
+
 }
 
 document
