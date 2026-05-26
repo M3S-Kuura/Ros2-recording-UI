@@ -4,7 +4,7 @@ set -euo pipefail
 
 source config.env
 
-sshpass -p "$SSH_ROOT_PASSWORD" ssh root@192.168.88.250 << 'EOF'
+sshpass -p "$SSH_ROOT_PASSWORD" ssh -o ConnectTimeout=10 root@192.168.88.250 << 'EOF'
 
 ip link set can6 down || true
 ip link set can6 type can bitrate 500000
