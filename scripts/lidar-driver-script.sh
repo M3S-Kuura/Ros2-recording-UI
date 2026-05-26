@@ -1,6 +1,6 @@
 #!/bin/bash
 
-set -e pipefail
+set -e
 
 source ./config.env
 
@@ -10,7 +10,7 @@ CONTAINER_UP=$(docker ps -a --filter "name=ros-lidar" | grep ros-lidar)
 
 # kill the container if it's up
 # new logs and ros cares about the order of starting up of systems
-if [[ ! -z CONTAINER_UP ]]; then
+if [[ ! -z "$CONTAINER_UP" ]]; then
 	docker compose -f ~/ros-device-control/docker/pi/docker-compose.yml down
 fi
 	
