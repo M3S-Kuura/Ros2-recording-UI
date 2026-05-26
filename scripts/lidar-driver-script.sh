@@ -1,11 +1,10 @@
 #!/bin/bash
 
-# set -e pipefail
+set -e pipefail
 
 source ./config.env
 
-# script to be sent on ctrl+c to kill the remote container
-sshpass -p "$SSH_PASSWORD" ssh m3spi@192.168.88.247 << 'EOF'
+sshpass -p "$SSH_PASSWORD" ssh -T m3spi@192.168.88.247 << 'EOF'
 
 CONTAINER_UP=$(docker ps -a --filter "name=ros-lidar" | grep ros-lidar)
 
