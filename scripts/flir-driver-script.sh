@@ -1,6 +1,6 @@
 #!/bin/bash
 
-# set -e pipefail
+set -e pipefail
 
 source ./config.env
 
