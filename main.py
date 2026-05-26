@@ -35,8 +35,8 @@ class API:
 
     def run_topic_list(self):
         topics = {
-            "/flir_left/image_raw": False,
-            "/flir_right/image_raw": False,
+            "/flir_0/image_raw": False,
+            "/flir_1/image_raw": False,
             "/lidar_points": False,
             "/aux/image_color": False,
             "/left/cost": False,
