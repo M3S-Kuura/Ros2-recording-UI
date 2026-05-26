@@ -6,14 +6,57 @@ async function runScript(script) {
   const success_state = document.createElement("pre");
   const stdout = document.createElement("pre");
   const stderr = document.createElement("pre");
-
   success_state.textContent = "Success: " + result.success;
   stdout.textContent = "STDOUT: " + result.stdout;
-  stderr.textContent = "STDERR: " + result.stderr;
+  if (result.stderr && result.stderr.length > 0) {
+    stderr.textContent = "STDERR: " + result.stderr;
+    // error style
+    stderr.style.color = "#ff4444";
+    stderr.style.fontWeight = "bold";
+  }
 
   output.innerHTML = "";
   output.appendChild(success_state);
   output.appendChild(stdout);
+  output.appendChild(stderr);
+
+}
+
+async function runTopicList() {
+  const result = await pywebview.api.run_topic_list();
+
+  var output = document.getElementById("output");
+
+  const success_state = document.createElement("pre");
+  const stdout = document.createElement("pre");
+  const stderr = document.createElement("pre");
+  success_state.textContent = "Success: " + result.success;
+  if (result.stderr && result.stderr.length > 0) {
+    stderr.textContent = "STDERR: " + result.stderr;
+    // error style
+    stderr.style.color = "#ff4444";
+    stderr.style.fontWeight = "bold";
+  }
+
+  output.innerHTML = "";
+  output.appendChild(success_state);
+  topics_str = "";
+  
+  for (const [topic, status] of Object.entries(result.stdout)) {
+    const line = document.createElement("div");
+    line.textContent = topic + " : " + (status ? "UP" : "DOWN");
+    line.style.color = status ? "green" : "red";
+
+    output.appendChild(line)
+  }
+
+  if (result.stderr && result.stderr.length > 0) {
+    stderr.textContent = "STDERR: " + result.stderr;
+    // error style
+    stderr.style.color = "#ff4444";
+    stderr.style.fontWeight = "bold";
+  }
+
   output.appendChild(stderr);
 }
 
@@ -23,7 +66,7 @@ document
 
 document
   .getElementById("topic-disc")
-  .addEventListener("click", () => runScript("ros2-topics.sh"));
+  .addEventListener("click", () => runTopicList());
 
 document
   .getElementById("webcam-record")
@@ -32,18 +75,6 @@ document
 document
   .getElementById("webcam-record-stop")
   .addEventListener("click", () => runScript("webcam-record-stop.sh"));
-
-document
-  .getElementById("flir-up")
-  .addEventListener("click", () => runScript("flir-driver-script.sh"));
-
-document
-  .getElementById("multisense-up")
-  .addEventListener("click", () => runScript("multisense-driver-script.sh"));
-
-document
-  .getElementById("lidar-up")
-  .addEventListener("click", () => runScript("lidar-driver-script.sh"));
 
 document
   .getElementById("nuke")
@@ -64,3 +95,8 @@ document
 document
   .getElementById("can-record-stop")
   .addEventListener("click", () => runScript("can-record-stop.sh"));
+
+document
+  .getElementById("all-drivers-up")
+  .addEventListener("click", () => runScript("all-drivers-up.sh"));
+
