@@ -100,3 +100,18 @@ document
   .getElementById("all-drivers-up")
   .addEventListener("click", () => runScript("all-drivers-up.sh"));
 
+document
+  .getElementById("wifi-up")
+  .addEventListener("click", () => runScript("wifi-up.sh"));
+
+document
+  .getElementById("wifi-down")
+  .addEventListener("click", () => runScript("wifi-down.sh"));
+
+document
+  .getElementById("master-date")
+  .addEventListener("click", () => runScript("master-date.sh"));
+
+document
+  .getElementById("time-offset")
+  .addEventListener("click", () => runScript("time-offset.sh"));
