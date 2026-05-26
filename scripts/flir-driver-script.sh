@@ -1,10 +1,10 @@
 #!/bin/bash
 
-set -e pipefail
+# set -e pipefail
 
 source ./config.env
 
-sshpass -p "$SSH_PASSWORD" ssh -T m3s@192.168.88.248 << 'EOF'
+sshpass -p "$SSH_PASSWORD" ssh -T -o LogLevel=ERROR m3s@192.168.88.248 << 'EOF'
 
 CONTAINER_UP=$(docker ps -a --filter "name=ros-flir" | grep ros-flir)
 #

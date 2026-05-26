@@ -4,7 +4,7 @@ set -e pipefail
 
 source ./config.env
 
-sshpass -p "$SSH_PASSWORD" ssh -T m3spi@192.168.88.247 << 'EOF'
+sshpass -p "$SSH_PASSWORD" ssh -T -o LogLevel=ERROR m3spi@192.168.88.247 << 'EOF'
 
 CONTAINER_UP=$(docker ps -a --filter "name=ros-lidar" | grep ros-lidar)
 
