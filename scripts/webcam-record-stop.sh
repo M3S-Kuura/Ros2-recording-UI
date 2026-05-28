@@ -10,11 +10,11 @@ fi
 
 source config.env
 
-sshpass -p "$SSH_PASSWORD" ssh -o ConnectTimeout=10 m3spi@"$LIDAR_COMPUTER_IP" << "EOF"
+sshpass -p "$SSH_PASSWORD" ssh -o ConnectTimeout=10 m3s@192.168.88.250 << "EOF"
 
-WEBCAM_PID="$(pgrep -f "gst-launch-1.0.*filesink")"
+FFMPEG_PID="$(pgrep -f "ffmpeg")"
 
-kill -s SIGINT $WEBCAM_PID
+kill -s SIGINT $FFMPEG_PID
 
 EOF
 
