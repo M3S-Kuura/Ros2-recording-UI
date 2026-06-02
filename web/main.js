@@ -19,7 +19,6 @@ async function runScript(script) {
   output.appendChild(success_state);
   output.appendChild(stdout);
   output.appendChild(stderr);
-
 }
 
 async function runTopicList() {
@@ -41,13 +40,13 @@ async function runTopicList() {
   output.innerHTML = "";
   output.appendChild(success_state);
   topics_str = "";
-  
+
   for (const [topic, status] of Object.entries(result.stdout)) {
     const line = document.createElement("div");
     line.textContent = topic + " : " + (status ? "UP" : "DOWN");
     line.style.color = status ? "green" : "red";
 
-    output.appendChild(line)
+    output.appendChild(line);
   }
 
   if (result.stderr && result.stderr.length > 0) {
@@ -75,10 +74,6 @@ document
 document
   .getElementById("webcam-record-stop")
   .addEventListener("click", () => runScript("webcam-record-stop.sh"));
-
-document
-  .getElementById("nuke")
-  .addEventListener("click", () => runScript("nuke.sh"));
 
 document
   .getElementById("ros2-record-start")
@@ -111,7 +106,3 @@ document
 document
   .getElementById("master-date")
   .addEventListener("click", () => runScript("master-date.sh"));
-
-document
-  .getElementById("time-offset")
-  .addEventListener("click", () => runScript("time-offset.sh"));
