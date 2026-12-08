@@ -1,1 +1,8 @@
 pywebview[gtk]==6.2.1
+bottle==0.13.4
+proxy_tools==0.1.0
+pycairo==1.29.0
+PyGObject==3.50.0
+PyGObject-stubs==2.16.0
+pywebview==6.2.1
+typing_extensions==4.15.0
